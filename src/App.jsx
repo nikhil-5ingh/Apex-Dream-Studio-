@@ -1,3 +1,5 @@
+import { Routes, Route } from 'react-router-dom';
+import { useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Services from './components/Services';
@@ -10,21 +12,34 @@ import Team from './components/Team';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
-function App() {
+function Home() {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
   return (
     <>
-      <Navbar />
       <Hero />
       <Services />
       <Games />
       <Process />
       <TechStack />
       <Testimonials />
-      <About />
       <Team />
       <Contact />
-      <Footer />
     </>
+  );
+}
+
+function App() {
+  return (
+    <div style={{ paddingTop: '80px' }}>
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+      </Routes>
+      <Footer />
+    </div>
   );
 }
 
